@@ -2,6 +2,14 @@
 """Format /proc/uptime seconds into days hours minutes and seconds"""
 import sys
 from decimal import Decimal, InvalidOperation
+
+if sys.argv[1:] in (["-h"], ["--help"]):
+    print("Usage: python3 linux-uptime-format.py [SECONDS]")
+    print(__doc__)
+    print('Use a duration in seconds or pipe /proc/uptime on stdin. Ignores idle time and truncates fractions.')
+    print('Example: python3 linux-uptime-format.py 90123.45')
+    sys.exit(0)
+
 fields = sys.argv[1:] or sys.stdin.read().split()
 if not fields:
     sys.exit('Missing uptime in seconds')
