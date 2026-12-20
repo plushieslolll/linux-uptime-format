@@ -19,3 +19,7 @@ python3 linux-uptime-format.py 90123.45
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
+
+## Input notes
+
+Empty pipelines and malformed counters produce a short error on stderr and a nonzero exit status.

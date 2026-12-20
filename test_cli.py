@@ -15,6 +15,14 @@ class Cases(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), expected)
 
+    def test_regression(self):
+        for data in ('', 'not-a-counter'):
+            result = subprocess.run([sys.executable, SCRIPT], input=data,
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('uptime in seconds', result.stderr)
+            self.assertNotIn('Traceback', result.stderr)
+
     def test_examples(self):
         self.check([], '60.80 123.45', '0d 00:01:00')
         self.check(['86400'], '', '1d 00:00:00')

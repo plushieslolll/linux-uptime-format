@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 """Format /proc/uptime seconds into days hours minutes and seconds"""
 import sys
-from decimal import Decimal
-raw = sys.argv[1] if len(sys.argv)>1 else sys.stdin.read().split()[0]
-seconds = Decimal(raw)
+from decimal import Decimal, InvalidOperation
+fields = sys.argv[1:] or sys.stdin.read().split()
+if not fields:
+    sys.exit('Missing uptime in seconds')
+try:
+    seconds = Decimal(fields[0])
+except InvalidOperation:
+    sys.exit('Invalid uptime in seconds')
 if not seconds.is_finite() or seconds<0:
     sys.exit('Expected nonnegative seconds')
 days, rem = divmod(int(seconds),86400)
