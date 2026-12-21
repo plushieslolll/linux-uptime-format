@@ -35,6 +35,10 @@ class Cases(unittest.TestCase):
                 self.assertIn("Example:", result.stdout)
                 self.assertEqual(result.stderr, "")
 
+    def test_input_boundaries(self):
+        self.check(['--ms'], '59.9999 42.0', '0d 00:00:59.999')
+        self.check(['--ms', '86400.1'], '', '1d 00:00:00.100')
+
     def test_examples(self):
         self.check([], '60.80 123.45', '0d 00:01:00')
         self.check(['86400'], '', '1d 00:00:00')
