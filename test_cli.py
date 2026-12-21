@@ -1,3 +1,4 @@
+import json
 import pathlib
 import subprocess
 import sys
@@ -38,6 +39,17 @@ class Cases(unittest.TestCase):
     def test_input_boundaries(self):
         self.check(['--ms'], '59.9999 42.0', '0d 00:00:59.999')
         self.check(['--ms', '86400.1'], '', '1d 00:00:00.100')
+
+    def test_json_lines(self):
+        args = ['--jsonl', '--ms', '90061.125']
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *args], input='',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        rows = [json.loads(line) for line in result.stdout.splitlines()]
+        expected = [{'days': 1, 'hours': 1, 'minutes': 1, 'seconds': 1, 'milliseconds': 125}]
+        self.assertEqual(rows, expected)
 
     def test_examples(self):
         self.check([], '60.80 123.45', '0d 00:01:00')
